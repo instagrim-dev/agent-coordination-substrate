@@ -272,6 +272,15 @@ When a soft claim is active in a zone:
 - Enforcement state MUST be visible to all participants
 - Enforcement MUST identify who created it and why
 
+
+### 7.4 Claim lifecycle and external effects
+
+A claim is an arbitration record for a zone, not a receipt for an external effect. Expiry, release, and override end that claim; none establishes that a previously authorized effect was never dispatched, failed, or completed. Acquiring a replacement claim, including by atomic override-and-reserve, does not grant new effect authority or authorize replay. Where the prior outcome is unknown, reconciliation belongs to the execution owner under its own contract, not to the claim store.
+
+*Example:* A worker loses its claim while a previously started operation may still be in flight. The next worker can acquire the zone, but holds the affected operation until the execution owner determines the prior outcome and any permitted next action. The replacement claim itself is not held open to settle the old effect.
+
+This clarification adds no fields, wire operations, or conformance levels.
+
 ---
 
 ## 8. Readout Surface Requirements
